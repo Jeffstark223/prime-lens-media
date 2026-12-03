@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Story | Prime Lens Media</title>
+  <meta name="description" content="Read the full story on Prime Lens Media.">
+  <meta property="og:title" content="Story | Prime Lens Media">
+  <meta property="og:description" content="Read the full story on Prime Lens Media.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Prime Lens Media">
+  <meta name="theme-color" content="#F47B20">
+
+  <style>
+    /* === DESIGN TOKENS: brand colours, fonts and page width (change colours here) === */
+    :root {
+      --o: #F47B20;
+      --od: #D9650F;
+      --k: #111;
+      --k2: #1c1c1c;
+      --w: #fff;
+      --g: #f5f4f1;
+      --line: #e4e2dc;
+      --mute: #666;
+      --serif: Georgia,'Times New Roman',serif;
+      --sans: system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+      --max: 1200px;
+    }
+
+
+    /* === BASE STYLES === */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--k);
+      background: var(--w);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--o);
+      outline-offset: 2px;
+    }
+
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: var(--o);
+      color: #000;
+      padding: 10px 16px;
+      z-index: 99;
+      font-weight: 700;
+    }
+
+    .skip:focus {
+      left: 0;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: var(--serif);
+      line-height: 1.2;
+      margin: 0;
+    }
+
+
+    /* === HEADER: top bar, logo, search box, main navigation === */
+    .topbar {
+      background: var(--k);
+      color: #bbb;
+      font-size: .78rem;
+    }
+
+    .topbar .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 7px;
+      padding-bottom: 7px;
+    }
+
+    .topbar a:hover {
+      color: var(--o);
+    }
+
+    .hdr {
+      background: var(--w);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hdr .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      line-height: 1;
+    }
+
+    .brand-mark {
+      width: 12px;
+      align-self: stretch;
+      min-height: 38px;
+      background: var(--o);
+    }
+
+    .brand-t {
+      font-weight: 900;
+      letter-spacing: .12em;
+      font-size: 1.55rem;
+      text-transform: uppercase;
+    }
+
+    .brand-t b {
+      color: var(--o);
+    }
+
+    .brand-s {
+      display: block;
+      font-size: .62rem;
+      letter-spacing: .42em;
+      color: var(--mute);
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .search {
+      display: flex;
+      flex: 0 1 320px;
+    }
+
+    .search input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-right: 0;
+      padding: 10px 14px;
+      font: inherit;
+      font-size: .9rem;
+      background: var(--g);
+    }
+
+    .search button {
+      border: 0;
+      background: var(--k);
+      color: #fff;
+      padding: 0 18px;
+      font: inherit;
+      font-weight: 700;
+      font-size: .85rem;
+      cursor: pointer;
+    }
+
+    .search button:hover {
+      background: var(--o);
+      color: #000;
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--k);
+      color: #fff;
+      border: 0;
+      padding: 10px 14px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav {
+      background: var(--k);
+    }
+
+    .nav ul {
+      list-style: none;
+      margin: 0 auto;
+      padding: 0 20px;
+      max-width: var(--max);
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      display: block;
+      color: #fff;
+      padding: 13px 18px;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      border-bottom: 3px solid transparent;
+    }
+
+    .nav a:hover {
+      background: var(--k2);
+      color: var(--o);
+    }
+
+    .nav a[aria-current="page"] {
+      border-bottom-color: var(--o);
+      color: var(--o);
+    }
+
+    .sticky {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+
+    /* === BREAKING NEWS BAR (only shown when a story has "breaking": true) === */
+    .breaking {
+      background: var(--o);
+      color: #000;
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    .breaking .wrap {
+      display: flex;
+      gap: 14px;
+      padding-top: 9px;
+      padding-bottom: 9px;
+      align-items: center;
+    }
+
+    .breaking span {
+      background: #000;
+      color: #fff;
+      padding: 2px 10px;
+      font-size: .72rem;
+      letter-spacing: .12em;
+    }
+
+
+    /* === BUTTONS === */
+    .btn {
+      display: inline-block;
+      background: var(--o);
+      color: #000;
+      font-weight: 800;
+      padding: 13px 26px;
+      border: 2px solid var(--o);
+      font-size: .88rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: .2s;
+    }
+
+    .btn:hover {
+      background: #000;
+      color: #fff;
+      border-color: #000;
+    }
+
+    .btn.ol {
+      background: transparent;
+      color: #fff;
+      border-color: #fff;
+    }
+
+    .btn.ol:hover {
+      background: var(--o);
+      border-color: var(--o);
+      color: #000;
+    }
+
+
+    /* === PAGE SECTIONS AND SECTION HEADINGS === */
+    .sec {
+      padding: 56px 0;
+    }
+
+    .sec.alt {
+      background: var(--g);
+    }
+
+    .sec.dark {
+      background: var(--k);
+      color: #fff;
+    }
+
+    .sec-h {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 26px;
+      border-bottom: 2px solid var(--k);
+      padding-bottom: 10px;
+    }
+
+    .dark .sec-h {
+      border-color: #444;
+    }
+
+    .sec-h h2 {
+      font-size: 1.6rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      font-family: var(--sans);
+      font-weight: 900;
+      position: relative;
+    }
+
+    .sec-h h2:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -12px;
+      width: 64px;
+      height: 4px;
+      background: var(--o);
+    }
+
+    .sec-h a {
+      font-size: .82rem;
+      font-weight: 800;
+      color: var(--od);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .sec-h a:hover {
+      text-decoration: underline;
+    }
+
+    .dark .sec-h a {
+      color: var(--o);
+    }
+
+
+    /* === TAGS, META TEXT AND THE FALLBACK IMAGE GRAPHIC (.ph) === */
+    .tag {
+      display: inline-block;
+      background: var(--o);
+      color: #000;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+    }
+
+    .meta {
+      font-size: .8rem;
+      color: var(--mute);
+    }
+
+    .dark .meta {
+      color: #aaa;
+    }
+
+    .ph {
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      background: radial-gradient(circle at 85% 12%,rgba(244,123,32,.22),transparent 45%),repeating-linear-gradient(135deg,#171717 0 14px,#1d1d1d 14px 28px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #bbb;
+      padding: 12px;
+      border-bottom: 4px solid var(--o);
+      gap: 6px;
+    }
+
+    .ph i {
+      display: block;
+      width: 10px;
+      height: 34px;
+      background: var(--o);
+      margin-bottom: 6px;
+    }
+
+    .ph b {
+      color: #fff;
+      font-size: .78rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    .ph span {
+      color: var(--o);
+      font-size: .68rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .li .ph {
+      padding: 4px;
+      border-bottom-width: 3px;
+    }
+
+    .li .ph b,
+    .li .ph span {
+      display: none;
+    }
+
+    .li .ph i {
+      margin: 0;
+      height: 28px;
+    }
+
+
+    /* === THUMBNAILS AND STORY CARDS === */
+    .thumb {
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      background: #222;
+      position: relative;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .card:hover .thumb img {
+      transform: scale(1.04);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 28px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card .thumb {
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin: 10px 0 8px;
+    }
+
+    .card h3 a:hover {
+      color: var(--od);
+    }
+
+    .dark .card h3 a:hover {
+      color: var(--o);
+    }
+
+    .card p {
+      margin: 0 0 10px;
+      color: #444;
+      font-size: .93rem;
+    }
+
+    .dark .card p {
+      color: #bbb;
+    }
+
+
+    /* === HOMEPAGE: lead story and "Latest News" list === */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      gap: 32px;
+    }
+
+    .lead {
+      position: relative;
+      display: block;
+      min-height: 520px;
+      background: #111;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .lead .thumb {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+    }
+
+    .lead:hover .thumb img {
+      transform: scale(1.03);
+    }
+
+    .lead .cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 90px 30px 30px;
+      background: linear-gradient(transparent,rgba(0,0,0,.92));
+    }
+
+    .lead h2 {
+      font-size: clamp(1.6rem,3.4vw,2.5rem);
+      margin: 12px 0 10px;
+    }
+
+    .lead p {
+      margin: 0 0 10px;
+      color: #ddd;
+      max-width: 640px;
+    }
+
+    .latest {
+      border-top: 4px solid var(--o);
+      background: var(--g);
+      padding: 0 20px;
+    }
+
+    .latest h2 {
+      font-family: var(--sans);
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      padding: 16px 0 6px;
+    }
+
+    .li {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 14px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .li .thumb {
+      aspect-ratio: 1;
+    }
+
+    .li h3 {
+      font-size: 1rem;
+      margin: 4px 0 0;
+    }
+
+    .li a:hover h3 {
+      color: var(--od);
+    }
+
+
+    /* === HOMEPAGE: intro blocks, statistics and call-to-action band === */
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .intro h2 {
+      font-size: clamp(1.7rem,3vw,2.4rem);
+      margin: 10px 0 16px;
+    }
+
+    .intro p {
+      color: #444;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 16px;
+    }
+
+    .stat {
+      background: var(--k);
+      color: #fff;
+      padding: 26px;
+      border-left: 6px solid var(--o);
+    }
+
+    .stat b {
+      display: block;
+      font-family: var(--serif);
+      font-size: 2.6rem;
+      color: var(--o);
+      line-height: 1;
+    }
+
+    .stat span {
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #bbb;
+    }
+
+    .cta {
+      background: var(--o);
+      color: #000;
+      text-align: center;
+      padding: 60px 0;
+    }
+
+    .cta h2 {
+      font-size: clamp(1.6rem,3vw,2.3rem);
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+
+    .cta .btn {
+      background: #000;
+      color: #fff;
+      border-color: #000;
+    }
+
+    .cta .btn:hover {
+      background: #fff;
+      color: #000;
+      border-color: #fff;
+    }
+
+
+    /* === FOOTER === */
+    .ftr {
+      background: var(--k);
+      color: #bbb;
+      padding: 50px 0 0;
+      font-size: .9rem;
+    }
+
+    .ftr .cols {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 36px;
+    }
+
+    .ftr h4 {
+      font-family: var(--sans);
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .8rem;
+      margin-bottom: 14px;
+    }
+
+    .ftr ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ftr li {
+      margin-bottom: 8px;
+    }
+
+    .ftr a:hover {
+      color: var(--o);
+    }
+
+    .ftr .brand-t {
+      color: #fff;
+      font-size: 1.3rem;
+    }
+
+    .ftr .legal {
+      border-top: 1px solid #333;
+      padding: 18px 0;
+      font-size: .78rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+
+    /* === PAGE HEADERS, CATEGORY FILTERS AND EMPTY-RESULT MESSAGE === */
+    .pghead {
+      background: var(--k);
+      color: #fff;
+      padding: 48px 0;
+      border-bottom: 5px solid var(--o);
+    }
+
+    .pghead h1 {
+      font-size: clamp(2rem,4.5vw,3.2rem);
+    }
+
+    .pghead p {
+      color: #ccc;
+      max-width: 640px;
+      margin: 10px 0 0;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .pill {
+      border: 2px solid var(--k);
+      background: #fff;
+      padding: 8px 18px;
+      font: inherit;
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .pill:hover {
+      border-color: var(--o);
+    }
+
+    .pill[aria-pressed="true"] {
+      background: var(--k);
+      color: var(--o);
+      border-color: var(--k);
+    }
+
+    .msg {
+      padding: 40px;
+      background: var(--g);
+      text-align: center;
+      border: 1px dashed #bbb;
+    }
+
+
+    /* === ARTICLE PAGE === */
+    .art {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 36px 20px 20px;
+    }
+
+    .crumb {
+      font-size: .82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--od);
+    }
+
+    .crumb:hover {
+      text-decoration: underline;
+    }
+
+    .art h1 {
+      font-size: clamp(1.9rem,4.4vw,2.9rem);
+      margin: 14px 0 12px;
+    }
+
+    .dek {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      color: #444;
+      margin: 0 0 16px;
+    }
+
+    .byline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--mute);
+      align-items: center;
+    }
+
+    .byline strong {
+      color: var(--k);
+    }
+
+    .share {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .share a,
+    .share button {
+      border: 1px solid var(--k);
+      background: #fff;
+      padding: 7px 14px;
+      font: inherit;
+      font-size: .78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      cursor: pointer;
+    }
+
+    .share a:hover,
+    .share button:hover {
+      background: var(--o);
+      border-color: var(--o);
+    }
+
+    .fig {
+      max-width: 980px;
+      margin: 10px auto 0;
+      padding: 0 20px;
+    }
+
+    .fig .thumb {
+      aspect-ratio: 16/9;
+    }
+
+    .fig figcaption {
+      font-size: .82rem;
+      color: var(--mute);
+      padding-top: 8px;
+    }
+
+    .body p {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      line-height: 1.85;
+      margin: 0 0 1.2em;
+    }
+
+    .body h2 {
+      font-size: 1.5rem;
+      margin: 1.8em 0 .6em;
+      border-left: 5px solid var(--o);
+      padding-left: 14px;
+    }
+
+
+    /* === TEAM PROFILE CARDS (used once official profiles are added) === */
+    .team {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 28px;
+    }
+
+    .person {
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .person img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      background: #ddd;
+    }
+
+    .person div {
+      padding: 18px 20px 22px;
+      border-top: 4px solid var(--o);
+    }
+
+    .person h3 {
+      font-size: 1.2rem;
+    }
+
+    .person .role {
+      color: var(--od);
+      font-weight: 800;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin: 4px 0 10px;
+    }
+
+    .person p {
+      margin: 0;
+      color: #444;
+      font-size: .92rem;
+    }
+
+
+    /* === ABOUT AND TEAM PAGE BLOCKS === */
+    .abt {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 30px;
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .abt h2 {
+      font-size: 1.5rem;
+    }
+
+    .abt p {
+      margin: 0 0 12px;
+    }
+
+
+    /* === CONTACT PAGE AND FORM === */
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 48px;
+    }
+
+    .info li {
+      margin-bottom: 16px;
+      list-style: none;
+    }
+
+    .info ul {
+      padding: 0;
+      margin: 0;
+    }
+
+    .info b {
+      display: block;
+      font-size: .75rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--od);
+    }
+
+    form .f {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: .86rem;
+      margin-bottom: 5px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid #bbb;
+      padding: 12px 14px;
+      font: inherit;
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .err {
+      color: #b00020;
+      font-size: .8rem;
+      min-height: 1.1em;
+      display: block;
+      margin-top: 3px;
+    }
+
+    input.bad,
+    textarea.bad {
+      border-color: #b00020;
+    }
+
+
+    /* === 404 PAGE === */
+    .nf {
+      text-align: center;
+      padding: 90px 20px;
+    }
+
+    .nf .big {
+      font-family: var(--serif);
+      font-size: clamp(5rem,16vw,10rem);
+      line-height: 1;
+      color: var(--o);
+      font-weight: 900;
+    }
+
+
+    /* === RESPONSIVE: tablets === */
+    @media (max-width: 960px) {
+      .hero,
+      .intro,
+      .two {
+        grid-template-columns: 1fr;
+      }
+      .grid,
+      .team {
+        grid-template-columns: repeat(2,1fr);
+      }
+      .lead {
+        min-height: 440px;
+      }
+      .abt {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .ftr .cols {
+        grid-template-columns: 1fr 1fr;
+      }
+      .ftr .cols>:first-child {
+        grid-column: 1/-1;
+      }
+    }
+
+
+    /* === RESPONSIVE: phones (mobile menu appears here) === */
+    @media (max-width: 760px) {
+      .menu-btn {
+        display: block;
+      }
+      .search {
+        order: 3;
+        flex: 1 1 100%;
+      }
+      .hdr .wrap {
+        flex-wrap: wrap;
+      }
+      .nav {
+        display: none;
+      }
+      .nav.open {
+        display: block;
+      }
+      .nav ul {
+        flex-direction: column;
+        padding: 0;
+      }
+      .nav a {
+        padding: 14px 20px;
+        border-bottom: 1px solid #2a2a2a;
+      }
+      .nav a[aria-current="page"] {
+        border-left: 4px solid var(--o);
+        border-bottom-color: #2a2a2a;
+      }
+      .brand-t {
+        font-size: 1.2rem;
+      }
+      .topbar .tl {
+        display: none;
+      }
+    }
+
+
+    /* === RESPONSIVE: small phones === */
+    @media (max-width: 600px) {
+      .grid,
+      .team,
+      .stats,
+      .ftr .cols {
+        grid-template-columns: 1fr;
+      }
+      .lead {
+        min-height: 400px;
+      }
+      .lead .cap {
+        padding: 70px 18px 20px;
+      }
+      .sec {
+        padding: 40px 0;
+      }
+      .body p {
+        font-size: 1.05rem;
+      }
+    }
+
+
+    /* === ACCESSIBILITY: reduced motion === */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none!important;
+        scroll-behavior: auto!important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ===================== TOP BAR ===================== -->
+<div class="topbar">
+  <div class="wrap">
+    <span id="today"></span>
+    <span class="tl">Ghana's stories, told with clarity</span>
+  </div>
+</div>
+
+<!-- ============ LOGO, SEARCH AND MAIN NAVIGATION (identical on every page) ============ -->
+<div class="sticky">
+  <header class="hdr">
+    <div class="wrap">
+
+      <a class="brand" href="index.html" aria-label="Prime Lens Media home">
+        <!-- LOGO (maintenance note, not shown to visitors): when the official logo is supplied,
+             replace the .brand-mark and .brand-t elements below with
+             <img src="assets/images/logo.svg" alt="Prime Lens Media" height="44"> -->
+        <span class="brand-mark"></span>
+        <span>
+          <span class="brand-t">Prime <b>Lens</b> Media</span>
+          <span class="brand-s">NEWS &amp; MEDIA</span>
+        </span>
+      </a>
+
+      <form class="search" role="search" action="news.html" method="get">
+        <label class="sr" for="sq" style="position:absolute;left:-999px">Search stories</label>
+        <input id="sq" name="q" type="search" placeholder="Search stories…">
+        <button type="submit">Search</button>
+      </form>
+
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </header>
+
+  <nav class="nav" id="nav" aria-label="Main">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="news.html?cat=Sports">Sports</a></li>
+      <li><a href="news.html?cat=Health">Health</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</div>
+
+<!-- Breaking news bar: hidden unless a story is marked "breaking": true -->
+<div class="breaking" id="breaking" hidden>
+  <div class="wrap"><span>BREAKING</span><div id="breaking-l"></div></div>
+</div>
+
+<main id="main">
+  <!-- The full article is built by the script below from the STORIES list -->
+  <article id="art"></article>
+</main>
+
+<!-- ===================== FOOTER (identical on every page) ===================== -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <span class="brand-t">Prime <b style="color:#F47B20">Lens</b> Media</span>
+        <p style="margin-top:12px;max-width:380px">A Ghanaian media organisation publishing news and media content.</p>
+      </div>
+      <div>
+        <h4>Sections</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="news.html">All News</a></li>
+          <li><a href="news.html?cat=Sports">Sports</a></li>
+          <li><a href="news.html?cat=Health">Health</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; <span id="yr"></span> Prime Lens Media. All rights reserved.</span>
+      <span>News content supplied by Prime Lens Media.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ================================================================
+     STORIES  (all news content lives here)
+     ----------------------------------------------------------------
+     This identical block appears in index.html, news.html, article.html,
+     about.html, team.html, contact.html and 404.html.
+     To add a story or image, edit the block in every file.
+       id        short unique name, used in the story link
+       category  e.g. "Sports" or "Health"  (adds a filter automatically)
+       author    leave "" if there is no byline
+       featured  true = may appear on the homepage featured row
+       breaking  true = shows the orange BREAKING bar on every page
+       image     e.g. "assets/images/news/your-story.jpg"  ("" = branded fallback graphic)
+       body      paragraphs are strings; { "h": "..." } makes a sub-heading
+     ================================================================ */
+  const STORIES = [
+    {
+      "id": "richard-opentil-world-glory",
+      "title": "From a Dream Cut Short to World Glory: The Story of Richard Opentil",
+      "category": "Sports",
+      "author": "Mavis Edinam Akakpo",
+      "featured": true,
+      "breaking": false,
+      "image": "richard-opentil.jpg",
+      "imageAlt": "Richard Arthur Opentil",
+      "imageCaption": "Richard Arthur Opentil",
+      "body": [
+        "For Richard Arthur Opentil, football was more than just a game. It was a dream he had carried from childhood, with hopes of becoming a professional footballer and making a name for himself.",
+        "At just 18, he was already taking steps towards that dream, playing for Dansoman-based Liberty Professionals alongside young talents, including Michael Essien.",
+        "But life took a different turn when a motor accident resulted in the amputation of one of his legs. For a young man whose ambition was to make it in professional football, the experience marked a difficult moment in his life.",
+        "The career he had imagined playing as an able-bodied footballer had come to an abrupt end. However, his love for the game remained.",
+        "Rather than allowing the accident to end his relationship with football, Opentil found another way to continue doing what he loved. He turned to amputee football, gradually building a career that would take him beyond Ghana and onto the international stage.",
+        "His determination and commitment eventually earned him a place in Ghana's national amputee football team, the Black Challenge, where he rose through the ranks to become captain.",
+        "His journey did not stop there. Opentil went on to achieve success at club level, including winning the 2013 Amputee Football Champions League in Moscow with Yennimahalle. He scored in the final and was named Man of the Match. He also won the 2017 Turkish Amputee Football Super League.",
+        "With Ghana, he became part of a team that established itself as a force in African amputee football, winning the African Amputee Cup of Nations in 2021 and 2024, as well as gold at the 2023 African Para Games.",
+        "But perhaps the biggest moment of his career came in November 2026.",
+        "At the Amputee Football World Cup in Mexico, the Black Challenge entered the competition with hopes of making Ghana proud. The journey was not without difficulties. The team had to overcome several strong opponents, including defending champions Türkiye in the semi-finals.",
+        "After the semi-final ended in a draw, the match went to penalties. Opentil converted a crucial penalty to help Ghana secure its place in the final.",
+        "In the final, the Ghanaian captain once again stepped up when his country needed him. His goal in the 32nd minute proved decisive, giving Ghana a 1-0 victory and its first-ever Amputee Football World Cup title.",
+        "For a player whose football dream had once been interrupted by an accident, scoring the winning goal at a World Cup final was a remarkable moment.",
+        "His achievement was not just about lifting a trophy. It was also a reminder of the talent, commitment and determination that athletes with disabilities bring to sports.",
+        "The victory has also created an opportunity for more attention to be given to amputee football in Ghana. While the Black Challenge have shown what they can achieve on the international stage, there is still a need for improved support, funding, equipment and recognition for athletes competing in disability sports.",
+        "For Opentil, the journey from an aspiring young footballer at Liberty Professionals to captaining Ghana to a world title is one that deserves to be told.",
+        "His story is not simply about losing a leg and returning to football. It is about finding another path when the one he had imagined was no longer possible.",
+        "And as Ghana celebrates its new world champions, Richard Arthur Opentil's journey stands as an important part of the story behind the historic victory."
+      ]
+    },
+    {
+      "id": "battle-beyond-the-game",
+      "title": "The Battle Beyond the Game",
+      "dek": "How Mental Toughness Helps Athletes Overcome Career-Threatening Injuries",
+      "category": "Sports",
+      "author": "Raynolds Osei",
+      "featured": true,
+      "breaking": false,
+      "image": "battle-beyond-the-game.jpg",
+      "imageAlt": "",
+      "body": [
+        "The roar of the crowd, the excitement of competition and the satisfaction of performing at the highest level are some of the things that make sports special. But for athletes, one unfortunate moment can bring all of that to a sudden stop. A wrong landing, an awkward movement or an unexpected collision can result in serious injuries such as an Anterior Cruciate Ligament (ACL) tear or an Achilles tendon rupture.",
+        "For many athletes, these injuries are more than physical setbacks. They represent months of rehabilitation, missed competitions, uncertainty about the future and, perhaps most importantly, a difficult psychological battle.",
+        "While medical treatment and physical rehabilitation play essential roles in recovery, mental toughness often becomes one of the most important factors in helping athletes navigate the journey back to competition.",
+        {
+          "h": "The invisible battle of sports injuries"
+        },
+        "An ACL injury affects the ligament that helps stabilise the knee, while an Achilles tendon rupture involves damage to the tendon connecting the calf muscles to the heel bone. Both injuries can significantly affect an athlete's ability to run, jump, change direction and perform at their usual level.",
+        "However, the physical damage is only one part of the problem.",
+        "Imagine being a professional footballer who has spent years developing a career, only to find yourself watching your teammates compete while you struggle to walk without assistance. For an athlete whose identity revolves around sporting performance, this sudden change can be emotionally overwhelming.",
+        "Frustration, anxiety, depression and the fear of never returning to previous levels of performance can become part of the recovery process.",
+        "This demonstrates that recovering from an injury requires more than rebuilding muscles and restoring movement. Athletes must also rebuild their confidence.",
+        {
+          "h": "When the mind becomes the strongest muscle"
+        },
+        "Mental toughness in sports is not simply about refusing to give up. It involves discipline, patience, emotional control, resilience and the ability to remain focused despite difficult circumstances.",
+        "For injured athletes, mental toughness means accepting their situation without allowing it to define their future.",
+        "Rehabilitation can be repetitive and exhausting. Athletes may spend months performing basic exercises before progressing to running, jumping and eventually returning to competitive action.",
+        "During this period, progress is not always immediate. Some days bring improvements, while others are characterised by pain, frustration and disappointment.",
+        "The ability to remain committed despite these challenges is an important part of a determined recovery process. Psychological factors such as optimism, confidence and motivation can influence how athletes experience rehabilitation and approach their return to sport.",
+        {
+          "h": "Real-life examples: comebacks that define resilience"
+        },
+        "One of the most remarkable examples of mental toughness in modern basketball is Kevin Durant.",
+        "During the 2019 NBA Finals, Durant suffered an Achilles tendon rupture while playing for the Golden State Warriors. The injury required surgery and kept him out for the remainder of the 2019–2020 NBA season.",
+        "Durant returned to professional basketball with the Brooklyn Nets in December 2020. His comeback demonstrated the importance of patience, determination and commitment to rehabilitation.",
+        "Another compelling example is Klay Thompson, who experienced an incredibly difficult period in his career.",
+        "Thompson tore his ACL during the 2019 NBA Finals. While working towards recovery, he suffered another major setback when he ruptured his Achilles tendon in November 2020.",
+        "Two serious injuries in consecutive years meant he missed more than two full NBA seasons. He eventually returned to the basketball court in January 2022.",
+        "Their journeys demonstrate that recovery is not always straightforward. Sometimes, an athlete must overcome one setback before confronting another.",
+        {
+          "h": "The role of support systems in recovery"
+        },
+        "Although personal determination is important, athletes should not be expected to overcome serious injuries alone.",
+        "Sports psychologists, physiotherapists, medical professionals, coaches, teammates and family members all contribute to the recovery process.",
+        "Sports psychologists can help athletes manage anxiety, rebuild confidence and overcome the fear of sustaining another injury.",
+        "For an athlete returning from an ACL tear, for instance, the fear of making sudden movements or changing direction can affect performance even after physical rehabilitation.",
+        "Having a strong support system can help athletes gradually regain confidence and trust in their bodies.",
+        "Mental toughness should not be confused with ignoring pain or rushing back into competition. Returning before the body is medically ready can increase the risk of further injury. True resilience includes understanding when to push forward and when to exercise patience.",
+        {
+          "h": "Beyond the physical comeback"
+        },
+        "For many athletes, returning to competition is the ultimate goal. However, the journey towards recovery can also transform their understanding of themselves.",
+        "An injury can teach patience, discipline and appreciation for opportunities that were previously taken for granted.",
+        "Athletes who successfully navigate these challenges often develop a different perspective on competition. They learn that sporting success is not determined only by goals scored, trophies won or records broken, but also by the ability to confront adversity.",
+        "The stories of Kevin Durant and Klay Thompson remind us that even the most talented athletes are vulnerable to circumstances beyond their control.",
+        "The road back to sporting excellence is not always measured in kilometres run, weights lifted or exercises completed. Sometimes, it is measured by the ability to wake up every morning, confront uncertainty and remain committed to a goal that seems far away.",
+        "Ultimately, injuries may temporarily take athletes away from the game, but they do not necessarily take away their determination, ambition or identity.",
+        "The body may need time to heal, but the mind must find the strength to believe that the comeback is still possible."
+      ]
+    },
+    {
+      "id": "basketball-player-reality-in-ghana",
+      "title": "Seen for His Height, Unseen by the Spotlight: A Basketball Player’s Reality in Ghana",
+      "category": "Sports",
+      "author": "Jennifer Mensah",
+      "featured": true,
+      "breaking": false,
+      "image": "basketball-player-reality-in-ghana.jpg",
+      "imageAlt": "",
+      "body": [
+        "In a country where football commands almost every spotlight, being a basketball player in Ghana often means putting in serious work without much attention. For Samuel, a 6'4\" lanky player, getting into the game starts with a simple reality: height gets you noticed before you even step on the court. As he puts it, \"From the onset, be tall, this gets you in before you touch a ball, if you're not tall, then be very good at game sense, handling.\"",
+        "Unlike athletes with big headlines, sponsorships, or structured backing, Samuel keeps his routine simple. Rather than worrying about organizing court logistics himself, he plays wherever there is a hoop. \"I play anywhere there's a court. Sorting out courts, I don't normally do that, when there's a hoop, there's game,\" he says.",
+        "Still, showing up isn't easy. Training every day comes with sharp swings—some days everything clicks and you play at your best, while other days feel rough. For Samuel, \"having to train everyday, some days are bad like you totally suck, some days are very good, you play your best.\" Because of his height and lanky frame, people around him often treat basketball as an obvious fit, telling him \"it's obvious\" because \"being a 6'4 dude, lanky dude, basketball suits me best.\"",
+        "On a bigger scale, Samuel sees the same challenge stretching across African basketball, and especially in Ghana. In his view, \"most African basketball players do not stand out despite being very good.\" Speaking about home, he says his side of the sport goes unrecognized because \"basketball isn't our main sport. Just a handful of people play. So it's seen as Ghana is a football-only country. So we don't actually capture the eyes looking for basketball players without big headlines.\"",
+        "Efforts to change that picture are gradually taking shape at the administrative level. The Ghana Basketball Federation (GBF) has outlined a four-year grassroots-to-international development plan with backing from the Ghana Olympic Committee, while GBF President Alex Kukula recently renewed calls for stronger investment in youth, player, and coach development despite ongoing funding challenges for domestic programs.",
+        "For players like Samuel on the ground, however, what matters most right now is immediate visibility and real support. He believes getting picked up overseas would change everything: \"At my level, visibility and support matters more. When you're picked up by the European countries, the gear, training and diet would all fall in place.\""
+      ]
+    },
+    {
+      "id": "erica-boateng-tennis-journey",
+      "title": "Playing for Love in a Football Nation: Erica Boateng’s Tennis Journey in Ghana",
+      "category": "Sports",
+      "author": "Asare Princess Grace",
+      "featured": false,
+      "breaking": false,
+      "image": "erica-boateng-tennis-journey.jpg",
+      "imageAlt": "",
+      "body": [
+        "Every weekend, football pitches across Ghana fill with noise, crowds and commentary. Somewhere away from all of that, on a quiet court with a net and a bucket of worn balls, Erica Boateng is serving into the afternoon heat. Tennis is her sport, and in Ghana that often means playing it without an audience. “People hear that I play tennis and ask which football team I support,” she says. “I just smile and tell them I play the one with the racket.”",
+        "Erica did not arrive in tennis through a polished academy pathway. Her route was simpler and harder: find a court, find someone to hit with, and keep turning up. “Nobody hands you a pathway,” she explains. “You make one. You show up on days when you are tired and on days when nobody is watching, because that is the only way to improve.”",
+        "The sport also asks for money before it gives anything back. A good racket, fresh strings, a steady supply of balls and time on a court all cost more than most people expect. “One racket can cost more than people think, and then you have to restring it, replace the balls and pay for court time,” Erica says. “It adds up very fast, so you learn to protect every piece of equipment you own.”",
+        "Her training days swing between joy and frustration. Some sessions leave her feeling untouchable, with her forehand landing exactly where she aims it. Others leave her chasing her own rhythm. “Some days my serve is clean and I feel like I could beat anyone,” she says. “Other days I cannot find the court at all and I go home angry. But I come back the next morning, because that is what the game teaches you.”",
+        "For Erica, the larger problem is that good players go unseen. Football takes up so much attention in Ghana that other sports struggle to be noticed, no matter how much talent they hold. “If you are not playing football, people do not look in your direction,” she says. “There are very good tennis players in this country that nobody will ever hear about, and that is the part that hurts.”",
+        "The Ghana Tennis Association (GTA), the governing body of the sport in the country, remains a key doorway to tournaments and competition for local players. Even so, young athletes like Erica know that wider investment in coaching, courts and youth development would make a real difference to how many players get a fair chance to be seen.",
+        "What Erica wants most right now is a platform. She believes one opportunity abroad, such as a scholarship or a place at a foreign academy, could change her whole career. “If I got that chance, the coaching, the equipment and the level of competition would all be different,” she says. “I do not need a headline. I just need someone to see me play.”"
+      ]
+    },
+    {
+      "id": "effects-of-blue-light-on-human-eye",
+      "title": "Effects of Blue Light on Human Eye",
+      "category": "Health",
+      "author": "",
+      "featured": false,
+      "breaking": false,
+      "image": "effects-of-blue-light-on-human-eye.jpg",
+      "imageAlt": "",
+      "body": [
+        "Blue light is a type of light produced by electronic screens such as televisions, mobile phones, tablets and computers. Exposure to blue light, especially at night, can affect the body's sleeping pattern. When people watch television for long periods before sleeping, blue light may interfere with melatonin, a hormone that helps regulate sleep. This can make it difficult to fall asleep at the expected time. Although normal television viewing does not necessarily because permanent eye damage, excessive screen exposure can contribute to tired eyes and discomfort. It is important to reduce screen time at night and maintain a healthy daily routine. The longer the wave, the less energy it transmits. Blue light has very short, high energy waves. In fact, they’re only slightly longer and less powerful than UV waves, which are too short for people to see with the naked eye. Health experts have warned against the harmful effects of UV rays, which can damage your skin and your eyes. High energy blue light waves are nearly as powerful. At the end of the day, when light from the setting sun travels a longer distance to your eye, much of the blue light will have dissipated by the time the sunlight reaches you. You’ll see more of the long red and gold light waves .One major effect of blue light exposure is digital eye strain. When people spend several hours looking at television or phone screens, their eyes may become tired and uncomfortable. This can lead to dryness, redness, watery eyes and difficulty focusing.",
+        "Another effect is headaches and blurred vision. Prolonged screen use may cause visual discomfort, particularly when the screen brightness is too high or the viewing environment is not properly lit. Some people may also experience difficulty concentrating after spending a long time in front of electronic screens. Blue light exposure at night can also affect sleeping habits. It may interfere with the production of melatonin, a hormone that helps regulate sleep. As a result, people who use electronic devices late at night may find it difficult to fall asleep or maintain a regular sleeping pattern. Furthermore, excessive screen time can affect children's daily activities. Children who spend too much time watching television or using mobile phones may have less time for reading, outdoor activities and physical exercise. However, it is important to understand that there is no strong scientific evidence that normal exposure to blue light from electronic screens causes permanent damage to the human eye. To reduce the possible effects, people should take regular breaks, adjust screen brightness, maintain a comfortable viewing distance and avoid using electronic devices immediately before bedtime. Using proper room lighting can also make screen viewing more comfortable.",
+        "In conclusion, blue light is a type of light that is emitted by electronic devices and can cause eye strain, headaches, and even damage to the retina. It’s important to take steps to protect ourselves from the harmful effects of blue light by using filters on our devices, taking regular breaks from our screens, and being mindful of our exposure to blue light. In addition, there are also lifestyle changes that we can make to reduce our exposure to blue light. For example, we can try to limit our use of electronic devices in the evening, as exposure to blue light can disrupt our sleep patterns. It’s also important to consider the impact of blue light on children’s eyes. Children’s eyes are still developing, and exposure to blue light may have a greater impact on their eyes than it does on adults. Parents should be mindful of their children’s screen time and take steps to protect their eyes from the harmful effects of blue light. In summary, blue light is a type of light that is emitted by electronic devices and can cause eye strain, headaches, and even damage to the retina. It’s important to take steps to protect ourselves from the harmful effects of blue light, such as using filters on our devices, taking regular breaks from our screens, and being mindful of our exposure to blue light. By doing so, we can help to protect our eyes and maintain good eye health."
+      ]
+    }
+  ];
+
+  /* ================================================================
+     SHARED HELPERS  (same on every page)
+     ================================================================ */
+  const $  = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+  // Escape text before it is placed inside HTML
+  const esc = text => String(text).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+
+  // Story body paragraphs only (sub-headings are objects, so they are skipped)
+  const paras = story => story.body.filter(b => typeof b === 'string');
+
+  // Short summary shown on cards: the dek if there is one, otherwise the first sentence
+  const excerpt = story => {
+    if (story.dek) return story.dek;
+    const text  = paras(story)[0];
+    const first = text.match(/^.+?[.!?](?=\s|$)/);
+    let out = first ? first[0] : text;
+    if (out.length > 200) out = out.slice(0, 197).replace(/\s+\S*$/, '') + '…';
+    return out;
+  };
+
+  // Estimated reading time in minutes (200 words per minute)
+  const mins = story =>
+    Math.max(1, Math.round(paras(story).join(' ').split(/\s+/).length / 200));
+
+  const url    = story => 'article.html?id=' + encodeURIComponent(story.id);
+  const byline = story => story.author ? 'By ' + esc(story.author) : '';
+  const cats   = () => [...new Set(STORIES.map(s => s.category))];
+
+  /* ---------- Story image (with automatic fallback graphic) ---------- */
+
+  // Neutral branded graphic used when a story has no photo, or the photo fails to load
+  const fallbackImage = story =>
+    '<div class="ph" role="img" aria-label="Prime Lens Media – ' + esc(story.category) + '">' +
+      '<i></i><b>Prime Lens Media</b><span>' + esc(story.category) + '</span>' +
+    '</div>';
+
+  const thumb = story => {
+    const inner = story.image
+      ? '<img src="' + esc(story.image) + '" alt="' + esc(story.imageAlt || story.title) + '" loading="lazy"' +
+        ' onerror="this.parentNode.innerHTML=this.dataset.fb" data-fb="' + esc(fallbackImage(story)) + '">'
+      : fallbackImage(story);
+    return '<div class="thumb">' + inner + '</div>';
+  };
+
+  /* ---------- Story card used in grids ---------- */
+  const card = story =>
+    '<article class="card">' +
+      '<a href="' + url(story) + '" tabindex="-1" aria-hidden="true">' + thumb(story) + '</a>' +
+      '<div>' +
+        '<a class="tag" href="news.html?cat=' + encodeURIComponent(story.category) + '">' + esc(story.category) + '</a>' +
+        '<h3><a href="' + url(story) + '">' + esc(story.title) + '</a></h3>' +
+        '<p>' + esc(excerpt(story)) + '</p>' +
+        '<div class="meta">' + [byline(story), mins(story) + ' min read'].filter(Boolean).join(' · ') + '</div>' +
+      '</div>' +
+    '</article>';
+
+
+  /* ================================================================
+     SITE-WIDE BEHAVIOUR  (date, year, mobile menu, active link, search box, breaking bar)
+     ================================================================ */
+  (function () {
+    // Date in the top bar
+    const today = $('#today');
+    if (today) today.textContent = new Date().toLocaleDateString('en-GB',
+      { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+    // Year in the footer
+    const year = $('#yr');
+    if (year) year.textContent = new Date().getFullYear();
+
+    // Mobile menu button
+    const menuBtn = $('.menu-btn'), nav = $('#nav');
+    if (menuBtn) menuBtn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+    });
+
+    // Highlight the current page in the navigation
+    const here = location.pathname.split('/').pop() || 'index.html';
+    const currentCat = new URLSearchParams(location.search).get('cat');
+    $$('#nav a').forEach(a => {
+      const [path, query] = a.getAttribute('href').split('?');
+      const on =
+        path === here && (path === 'news.html' ? ((query || '') === (currentCat ? 'cat=' + currentCat : '')) : true) ||
+        (here === 'article.html' && path === 'news.html' && !query);
+      if (on && (here !== 'article.html' || path === 'news.html')) a.setAttribute('aria-current', 'page');
+    });
+
+    // Keep the search term in the search box on the news page
+    const searchBox = $('#sq');
+    if (searchBox) {
+      const term = new URLSearchParams(location.search).get('q');
+      if (term && location.pathname.endsWith('news.html')) searchBox.value = term;
+    }
+
+    // Breaking news bar
+    const breaking = STORIES.filter(s => s.breaking), bar = $('#breaking');
+    if (bar && breaking.length) {
+      bar.hidden = false;
+      $('#breaking-l').innerHTML = breaking
+        .map(s => '<a href="' + url(s) + '">' + esc(s.title) + '</a>')
+        .join(' &nbsp;|&nbsp; ');
+    }
+  })();
+
+
+  /* ================================================================
+     ARTICLE PAGE
+     ================================================================ */
+  const id = new URLSearchParams(location.search).get('id');
+  const s  = STORIES.find(x => x.id === id);
+  const A  = $('#art');
+
+  if (!s) {
+    // Unknown or missing story id
+    document.title = 'Story not found | Prime Lens Media';
+    A.innerHTML =
+      '<div class="nf"><h1>Story not found</h1><p>We could not find that story.</p>' +
+      '<p><a class="btn" href="news.html">Back to news</a></p></div>';
+  } else {
+    document.title = s.title + ' | Prime Lens Media';
+
+    // Page description for search engines and sharing
+    const md = document.createElement('meta');
+    md.name = 'description'; md.content = excerpt(s);
+    document.head.appendChild(md);
+    const og = document.createElement('meta');
+    og.setAttribute('property', 'og:title'); og.content = s.title;
+    document.head.appendChild(og);
+
+    const L = encodeURIComponent(location.href), T = encodeURIComponent(s.title);
+
+    // Related stories: same category first
+    const related = STORIES.filter(x => x !== s)
+      .sort((a, b) => (b.category === s.category) - (a.category === s.category))
+      .slice(0, 3);
+
+    A.innerHTML =
+      // Headline block
+      '<div class="art">' +
+        '<a class="crumb" href="news.html">← Back to news</a>' +
+        '<div style="margin-top:18px"><a class="tag" href="news.html?cat=' + encodeURIComponent(s.category) + '">' + esc(s.category) + '</a></div>' +
+        '<h1>' + esc(s.title) + '</h1>' +
+        (s.dek ? '<p class="dek">' + esc(s.dek) + '</p>' : '') +
+        '<div class="byline">' +
+          (s.author ? '<span>By <strong>' + esc(s.author) + '</strong></span>' : '') +
+          '<span>' + mins(s) + ' min read</span>' +
+        '</div>' +
+        // Share buttons
+        '<div class="share" aria-label="Share this story">' +
+          '<a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + L + '">Facebook</a>' +
+          '<a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=' + L + '&text=' + T + '">X</a>' +
+          '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + T + '%20' + L + '">WhatsApp</a>' +
+          '<button id="cp" type="button">Copy link</button>' +
+        '</div>' +
+      '</div>' +
+
+      // Story image (or fallback graphic)
+      '<figure class="fig" style="margin-bottom:0">' + thumb(s) +
+        (s.imageCaption ? '<figcaption>' + esc(s.imageCaption) + '</figcaption>' : '') +
+      '</figure>' +
+
+      // Story text
+      '<div class="art body" style="padding-top:28px">' +
+        s.body.map(b => typeof b === 'string' ? '<p>' + esc(b) + '</p>' : '<h2>' + esc(b.h) + '</h2>').join('') +
+        '<p style="margin-top:2em"><a class="btn" href="news.html">← Back to news</a></p>' +
+      '</div>' +
+
+      // More stories
+      '<section class="sec alt"><div class="wrap">' +
+        '<div class="sec-h"><h2>More Stories</h2><a href="news.html">All news →</a></div>' +
+        '<div class="grid">' + related.map(card).join('') + '</div>' +
+      '</div></section>';
+
+    // "Copy link" button
+    $('#cp').onclick = function () {
+      const btn = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject())
+        .then(() => { btn.textContent = 'Link copied'; },
+              () => { prompt('Copy this link:', location.href); });
+    };
+  }
+</script>
+</body>
+</html>
