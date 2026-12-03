@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Contact | Prime Lens Media</title>
-  <meta name="description" content="Contact Prime Lens Media.">
-  <meta property="og:title" content="Contact | Prime Lens Media">
-  <meta property="og:description" content="Contact Prime Lens Media.">
+  <title>Contact | Prime Lens Multimedia</title>
+  <meta name="description" content="Contact Prime Lens Multimedia.">
+  <meta property="og:title" content="Contact | Prime Lens Multimedia">
+  <meta property="og:description" content="Contact Prime Lens Multimedia.">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Prime Lens Media">
+  <meta property="og:site_name" content="Prime Lens Multimedia">
   <meta name="theme-color" content="#F47B20">
 
   <style>
@@ -1102,6 +1102,47 @@
     }
 
 
+    /* === RESPONSIVE: header on phones (keeps the longer name and the Menu button on one row) === */
+    @media (max-width: 760px) {
+      .hdr .wrap {
+        gap: 12px;
+      }
+      .brand {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand {
+        gap: 10px;
+      }
+      .brand-t {
+        font-size: 1.05rem;
+        letter-spacing: .08em;
+      }
+      .brand-s {
+        letter-spacing: .3em;
+      }
+      .menu-btn {
+        padding: 10px 12px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .wrap {
+        padding: 0 14px;
+      }
+      .brand-t {
+        font-size: .95rem;
+      }
+      .brand-s {
+        font-size: .56rem;
+        letter-spacing: .24em;
+      }
+    }
+
+
     /* === ACCESSIBILITY: reduced motion === */
     @media (prefers-reduced-motion: reduce) {
       * {
@@ -1129,13 +1170,13 @@
   <header class="hdr">
     <div class="wrap">
 
-      <a class="brand" href="index.html" aria-label="Prime Lens Media home">
+      <a class="brand" href="index.html" aria-label="Prime Lens Multimedia home">
         <!-- LOGO (maintenance note, not shown to visitors): when the official logo is supplied,
              replace the .brand-mark and .brand-t elements below with
-             <img src="assets/images/logo.svg" alt="Prime Lens Media" height="44"> -->
+             <img src="assets/images/logo.svg" alt="Prime Lens Multimedia" height="44"> -->
         <span class="brand-mark"></span>
         <span>
-          <span class="brand-t">Prime <b>Lens</b> Media</span>
+          <span class="brand-t">Prime <b>Lens</b> Multimedia</span>
           <span class="brand-s">NEWS &amp; MEDIA</span>
         </span>
       </a>
@@ -1174,7 +1215,7 @@
   <div class="pghead">
     <div class="wrap">
       <h1>Contact Us</h1>
-      <p>Get in touch with Prime Lens Media.</p>
+      <p>Get in touch with Prime Lens Multimedia.</p>
     </div>
   </div>
 
@@ -1237,7 +1278,7 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <span class="brand-t">Prime <b style="color:#F47B20">Lens</b> Media</span>
+        <span class="brand-t">Prime <b style="color:#F47B20">Lens</b> Multimedia</span>
         <p style="margin-top:12px;max-width:380px">A Ghanaian media organisation publishing news and media content.</p>
       </div>
       <div>
@@ -1259,8 +1300,8 @@
       </div>
     </div>
     <div class="legal">
-      <span>&copy; <span id="yr"></span> Prime Lens Media. All rights reserved.</span>
-      <span>News content supplied by Prime Lens Media.</span>
+      <span>&copy; <span id="yr"></span> Prime Lens Multimedia. All rights reserved.</span>
+      <span>News content supplied by Prime Lens Multimedia.</span>
     </div>
   </div>
 </footer>
@@ -1463,8 +1504,8 @@
 
   // Neutral branded graphic used when a story has no photo, or the photo fails to load
   const fallbackImage = story =>
-    '<div class="ph" role="img" aria-label="Prime Lens Media – ' + esc(story.category) + '">' +
-      '<i></i><b>Prime Lens Media</b><span>' + esc(story.category) + '</span>' +
+    '<div class="ph" role="img" aria-label="Prime Lens Multimedia – ' + esc(story.category) + '">' +
+      '<i></i><b>Prime Lens Multimedia</b><span>' + esc(story.category) + '</span>' +
     '</div>';
 
   const thumb = story => {
